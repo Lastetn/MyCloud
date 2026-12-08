@@ -1,0 +1,55 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon cloud</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#a0724a">
+<style>
+  :root { --fond:#f5efe4; --fond-doux:#ece3d2; --carte:#ffffff; --texte:#3b2f25; --discret:#8c7b6b; --accent:#a0724a; --ombre:0 4px 16px rgba(92,64,40,.10); }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond:#1c1510; --fond-doux:#261c15; --carte:#2e231b; --texte:#f1e6d8; --discret:#a8967f; --accent:#c8955f; --ombre:0 4px 16px rgba(0,0,0,.45); }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:system-ui,sans-serif; min-height:100vh; color:var(--texte);
+    background:linear-gradient(160deg,var(--fond),var(--fond-doux)); }
+  header { padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; }
+  h1 { margin:0; font-size:1.3rem; }
+  .actions { display:flex; gap:.4rem; flex-wrap:wrap; }
+  button { padding:.5rem .9rem; border:none; border-radius:999px; background:var(--accent); color:#fff; font:inherit; font-weight:600; font-size:.9rem; }
+  button.ghost { background:var(--carte); color:var(--texte); box-shadow:var(--ombre); }
+  button.petit { padding:.25rem .5rem; background:transparent; color:var(--texte); box-shadow:none; }
+  .barre { display:flex; gap:.5rem; align-items:center; padding:.25rem 1.25rem .75rem; flex-wrap:wrap; }
+  #chemin { color:var(--discret); font-family:monospace; font-size:.85rem; }
+  input[type=search] { flex:1; min-width:140px; padding:.5rem .9rem; border:none; border-radius:999px; background:var(--carte); color:var(--texte); box-shadow:var(--ombre); font:inherit; }
+  main { padding:0 1.25rem 2rem; }
+  ul { list-style:none; padding:0; margin:0; display:grid; gap:.5rem; }
+  li { display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding:.7rem .9rem; background:var(--carte); border-radius:14px; box-shadow:var(--ombre); }
+  .nom { flex:1; word-break:break-all; cursor:pointer; font-weight:500; }
+  #vide { color:var(--discret); text-align:center; padding:2rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mon cloud</h1>
+  <div class="actions">
+    <button id="nouveau" class="ghost">Nouveau dossier</button>
+    <button id="importer">Importer</button>
+    <input type="file" id="fichier" multiple hidden>
+  </div>
+</header>
+<div class="barre">
+  <button id="retour" class="ghost">←</button>
+  <span id="chemin">/</span>
+  <input id="recherche" type="search" placeholder="Rechercher…">
+</div>
+<main>
+  <ul id="liste"></ul>
+  <p id="vide" hidden>Dossier vide.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
